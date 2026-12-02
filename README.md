@@ -100,3 +100,17 @@ AuthentiCam/
 “Developed AuthentiCam, a Python-based media-forensics screening application integrating EXIF metadata analysis, SHA-256 evidence fingerprinting, JPEG recompression visualization, a pinned EfficientNet-B0 FaceForensics++ face-manipulation classifier, sampled-frame video screening, SQLite investigation history and PDF/JSON reporting. Added independent evaluation tooling and documented model limitations.”
 
 See `docs/SECURITY_AND_PRIVACY.md`, `docs/MODEL_CARD_AND_VALIDATION.md`, `docs/PROJECT_ROADMAP.md` and `docs/DEMO_SCRIPT.md` before presenting or deploying.
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](docs/screenshots/01-dashboard.jpg)
+
+### Image Analysis
+![Image Analysis](docs/screenshots/02-analysis.jpg)
+
+### Video Analysis
+![Video Analysis](docs/screenshots/03-video.jpg)
+
+### Model Validation
+![Model Validation](docs/screenshots/04-validation.jpg)
