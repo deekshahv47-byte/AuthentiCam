@@ -1,116 +1,184 @@
-# AuthentiCam — Media Forensics & Deepfake Screening Lab
 
-A local-first portfolio project combining classical image-forensics signals, a pinned pretrained face-manipulation classifier, sampled-frame video screening, evidence-aware reports and independent evaluation tooling.
+# AuthentiCam – AI Media Forensics Screening Platform
 
-> **Research/education prototype only.** This is not a certified forensic system. It cannot prove authenticity, manipulation or AI generation. Model outputs are uncalibrated and must not be used as sole evidence for consequential decisions.
+AuthentiCam is a full-stack AI-powered media forensics application designed to screen images and videos for potential facial manipulation and deepfake indicators.
 
-## Highlights
-- Image upload validation, SHA-256 fingerprint and EXIF inspection.
-- JPEG recompression-difference visualization (ELA-style) and simple pixel statistics.
-- Pretrained EfficientNet-B0 checkpoint fine-tuned on FaceForensics++ C23.
-- Multiple detected face-crop inference.
-- Sampled video-frame screening for MP4/MOV/AVI/MKV/WEBM.
-- SQLite investigation history, deletion and CSV export.
-- PDF and JSON reports.
-- Independent evaluation CLI with accuracy, precision, recall, F1, ROC-AUC, AP and confusion matrix.
-- Unit tests, Dockerfile, architecture, model card, security checklist and interview demo.
+It combines a React dashboard, FastAPI backend, computer vision, deep learning inference, investigation history, and downloadable PDF reports.
 
-## Quick start — Windows PowerShell
+> **Important:** AuthentiCam is a screening tool, not a forensic proof system. Its scores do not establish whether media is authentic or manipulated.
 
-Use Python 3.11 (recommended). From the extracted project folder:
+## Features
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-streamlit run app.py
-```
+- Image upload and AI-based screening
+- Video analysis using sampled frames
+- Face detection and fake-like score analysis
+- Video metadata extraction
+- SHA-256 file integrity hashing
+- Investigation history and search
+- PDF investigation report downloads
+- REST API with interactive Swagger documentation
+- Responsive React dashboard
+- Backend automated tests
 
-Open `http://localhost:8501`. The pretrained checkpoint is downloaded on first AI inference from the pinned Hugging Face revision. Internet is required for the first run. CPU inference works; GPU is optional.
+## Technology Stack
 
-If PyTorch installation fails on Windows, install the matching PyTorch and TorchVision builds using the official selector at https://pytorch.org/get-started/locally/ and then run `pip install -r requirements.txt` again.
+### Frontend
+- React
+- Vite
+- JavaScript
+- CSS
 
-## Run tests
+### Backend
+- Python
+- FastAPI
+- Uvicorn
+- SQL/database-backed investigation history
 
-```powershell
-pytest -q
-```
+### AI and Computer Vision
+- PyTorch
+- EfficientNet-B0
+- OpenCV
+- NumPy
+- Hugging Face model integration
 
-## Evaluate on an independent labeled set
+### Reporting and Testing
+- ReportLab
+- Pytest
+- HTTPX
 
-```text
-evaluation_data/
-  real/
-    real_001.jpg
-  fake/
-    fake_001.jpg
-```
+## AI Model
 
-```powershell
-python scripts/evaluate_model.py --data evaluation_data --threshold 0.5
-```
+Model: `Xicor9/efficientnet-b0-ffpp-c23`
 
-Use a held-out dataset with source videos/identities separated from training. The default 0.5 threshold is a demonstration threshold, not a validated operating point. Report the number of samples, skipped images and all metrics. Do not evaluate on training images.
+Architecture: EfficientNet-B0
 
-## Run with Docker
+Training dataset: FaceForensics++ C23
 
-```bash
-docker build -t authenticam .
-docker run --rm -p 8501:8501 authenticam
-```
+The application screens detected face crops and reports model-generated fake-like scores.
 
-## Model provenance
-- Repository: https://huggingface.co/Xicor9/efficientnet-b0-ffpp-c23
-- Pinned revision: `21aebf2d1c8a7ba85eb61734884c50c877c38ea3`
-- Architecture: EfficientNet-B0; 224×224 RGB; labels 0=Real, 1=Fake according to model card.
-- Training dataset claimed by model card: FaceForensics++ C23.
-- Model-card frame metrics: AUC 0.933, AP 0.898, accuracy 0.852, F1 0.843. These are upstream-reported, not independently reproduced by this repository.
-- Licensing: repository API metadata identifies MIT while the model card states research/education only. Resolve this discrepancy and review dataset terms before commercial use.
+Scores are uncalibrated and should not be interpreted as probabilities. Video analysis uses sampled frames, so short events may be missed.
 
-## Important interpretation
-- The model classifies detected face crops. It does not classify arbitrary images, landscapes, documents or all AI-generated images.
-- Haar-cascade detection can miss faces and produce false detections.
-- Image score is the mean of face-crop fake-class softmax outputs; it is uncalibrated.
-- Video analysis samples a limited number of frames and may miss a short manipulation.
-- ELA and metadata are ambiguous forensic clues, not proof.
-- No combined authenticity percentage is calculated.
-
-## Project structure
+## Project Structure
 
 ```text
 AuthentiCam/
-├── app.py
+├── backend/
+│   └── main.py
 ├── authenticam/
-│   ├── analyzer.py
-│   ├── deepfake_model.py
-│   ├── video.py
-│   ├── evaluation.py
-│   ├── database.py
-│   └── report.py
+│   ├── report.py
+│   └── ...
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
 ├── tests/
-├── scripts/
-├── docs/
-├── sample_media/
 ├── requirements.txt
-└── Dockerfile
+├── README.md
+├── Dockerfile
+└── .gitignore
 ```
 
-## Portfolio description (accurate wording)
-“Developed AuthentiCam, a Python-based media-forensics screening application integrating EXIF metadata analysis, SHA-256 evidence fingerprinting, JPEG recompression visualization, a pinned EfficientNet-B0 FaceForensics++ face-manipulation classifier, sampled-frame video screening, SQLite investigation history and PDF/JSON reporting. Added independent evaluation tooling and documented model limitations.”
+## Installation and Setup
 
-See `docs/SECURITY_AND_PRIVACY.md`, `docs/MODEL_CARD_AND_VALIDATION.md`, `docs/PROJECT_ROADMAP.md` and `docs/DEMO_SCRIPT.md` before presenting or deploying.
+### 1. Clone the repository
 
-## Application Screenshots
+```bash
+git clone https://github.com/YOUR_USERNAME/AuthentiCam.git
+cd AuthentiCam
+```
 
-### Dashboard
-![Dashboard](docs/screenshots/01-dashboard.jpg)
+### 2. Set up the Python environment
 
-### Image Analysis
-![Image Analysis](docs/screenshots/02-analysis.jpg)
+```bash
+python -m venv .venv
+```
 
-### Video Analysis
-![Video Analysis](docs/screenshots/03-video.jpg)
+Activate on Windows:
 
-### Model Validation
-![Model Validation](docs/screenshots/04-validation.jpg)
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Start the backend
+
+From the project root:
+
+```bash
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
+```
+
+Backend:
+`http://127.0.0.1:8001`
+
+API documentation:
+`http://127.0.0.1:8001/docs`
+
+### 4. Start the frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend:
+`http://localhost:5173`
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Backend health |
+| POST | `/api/analyze/image` | Analyze an image |
+| POST | `/api/analyze/video` | Analyze a video |
+| GET | `/api/history` | Retrieve investigation history |
+| GET | `/api/history/{scan_id}` | Retrieve an investigation |
+| DELETE | `/api/history/{scan_id}` | Delete an investigation |
+| GET | `/api/history/{scan_id}/report` | Download PDF report |
+
+See Swagger UI at `/docs` for request formats and response schemas.
+
+## Testing
+
+Run backend tests from the project root:
+
+```bash
+python -m pytest -q
+```
+
+Frontend lint:
+
+```bash
+cd frontend
+npm run lint
+```
+
+Frontend production build:
+
+```bash
+npm run build
+```
+
+## Responsible Use and Limitations
+
+- Screening results do not prove authenticity or manipulation.
+- Model scores are not calibrated probabilities.
+- Face detection may miss faces or produce false detections.
+- Sparse video sampling may miss important events.
+- The model may not generalize to every deepfake generation method.
+- Human review and independent verification are recommended for consequential decisions.
+
+## Project Purpose
+
+AuthentiCam was developed as an academic and portfolio project to demonstrate full-stack development, AI/ML integration, computer vision, REST API development, automated testing, and report generation.
+
+**Developed for research, learning, and media screening purposes.**

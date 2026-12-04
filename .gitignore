@@ -1,16 +1,59 @@
-.venv/
+
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
 .pytest_cache/
-.streamlit/secrets.toml
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Databases and runtime data
 *.db
+*.sqlite
 *.sqlite3
+data/
 uploads/
 reports/
 *.log
-.DS_Store
-Thumbs.db
+
+# ML models and large artifacts
+models/
 *.pth
 *.pt
-models/
+*.onnx
+*.pkl
+*.joblib
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
