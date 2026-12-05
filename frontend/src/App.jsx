@@ -1,11 +1,12 @@
-```jsx
+
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
-const API = "http://127.0.0.1:8001";
+const API =
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8001";
+
 const PAGE_SIZE = 5;
 
-// Safely read the first available property.
 function firstDefined(object, keys, fallback = null) {
   for (const key of keys) {
     if (object?.[key] !== undefined && object?.[key] !== null) {
@@ -26,9 +27,7 @@ function formatScore(value) {
     return "N/A";
   }
 
-  const percentage = number <= 1 ? number * 100 : number;
-
-  return percentage.toFixed(2) + "%";
+  return (number <= 1 ? number * 100 : number).toFixed(2) + "%";
 }
 
 function formatDuration(value) {
@@ -435,7 +434,6 @@ function App() {
     history.map((item) => item.sha256).filter(Boolean)
   ).size;
 
-  // Video response normalization.
   const videoData = videoResult
     ? getVideoAnalysis(videoResult)
     : null;
@@ -447,7 +445,6 @@ function App() {
     videoData ||
     {};
 
-  // The API returns frames as an array.
   const videoFrames = firstDefined(
     videoData,
     ["frames", "frame_results", "samples"],
@@ -493,7 +490,6 @@ function App() {
     null
   );
 
-  // Review score is not currently included in the video API response.
   const videoReviewScore = firstDefined(
     videoData,
     ["review_score"],
@@ -533,7 +529,6 @@ function App() {
   const videoWidth = firstDefined(videoMetadata, ["width"], null);
   const videoHeight = firstDefined(videoMetadata, ["height"], null);
 
-  // FIX: The backend returns total_frames_reported.
   const videoTotalFrames = firstDefined(
     videoMetadata,
     [
@@ -1405,4 +1400,3 @@ function App() {
 }
 
 export default App;
-```
