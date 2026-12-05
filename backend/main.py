@@ -31,6 +31,7 @@ from authenticam.report import create_pdf_report
 
 
 APP_NAME = "AuthentiCam API"
+
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 MAX_VIDEO_BYTES = 200 * 1024 * 1024
 
@@ -43,11 +44,14 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# CORS: allow local development and deployed Vercel frontend.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://authenticam-authenticam-git-app-platform-ribs4.vercel.app",
+        "https://authenticam-authenticam.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
